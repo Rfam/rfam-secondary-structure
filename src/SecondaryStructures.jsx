@@ -365,6 +365,8 @@ const SecondaryStructure = ({
       y: e.clientY,
       bgX: x,
       bgY: y,
+      imgW: rect.width,
+      imgH: rect.height,
       visible: true,
     });
   }, [selectedImageType]);
@@ -824,7 +826,8 @@ const SecondaryStructure = ({
             left: loupePosition.x - 100,
             top: loupePosition.y - 100,
             backgroundImage: `url(${buildImageUrl('rchie')})`,
-            backgroundPosition: `-${loupePosition.bgX * 2 - 100}px -${loupePosition.bgY * 2 - 100}px`,
+            backgroundSize: `${loupePosition.imgW * 2}px ${loupePosition.imgH * 2}px`,
+            backgroundPosition: `${100 - loupePosition.bgX * 2}px ${100 - loupePosition.bgY * 2}px`,
           }}
         />
       )}

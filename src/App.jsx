@@ -1,12 +1,9 @@
-import { useState } from 'react';
 import SecondaryStructure from './SecondaryStructures';
 import './App.css';
 
 function App() {
-  const [selectedFamily] = useState({
-    acc: 'RF00001',
-    id: '5S_rRNA',
-  });
+  const acc = new URLSearchParams(window.location.search).get('acc') || 'RF00001';
+  const selectedFamily = { acc };
 
   return (
     <div className="app">
@@ -14,7 +11,7 @@ function App() {
         <SecondaryStructure
           familyAcc={selectedFamily.acc}
           imageTypes={['rscape', 'cons', 'fcbp', 'cov', 'ent', 'maxcm', 'norm', 'rchie']}
-          apiBaseUrl="https://rfam.org/family"
+          apiBaseUrl="/rfam-api"
           showLegend={true}
           showDescription={true}
         />
