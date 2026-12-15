@@ -57,6 +57,16 @@ export default defineConfig(({ mode }) => {
   // Development mode
   return {
     plugins: [react()],
-    server: { port: 3001 }
+    server: {
+      port: 3001,
+      // Proxy Rfam requests in dev to avoid CORS errors
+      proxy: {
+        '/rfam-api': {
+          target: 'https://rfam.org',
+          changeOrigin: true,
+          rewrite: (p) => p.replace(/^\/rfam-api/, '/family'),
+        },
+      },
+    }
   };
 });
